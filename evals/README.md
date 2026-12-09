@@ -2,9 +2,22 @@
 
 This is an exploratory pilot, not a leaderboard. The 12 synthetic cases in heldout-candidates.jsonl have informed rule revisions, and are now development feedback, not a held-out test of the released version.
 
-The four arms ran in separate official Gemini CLI 0.73.0 sessions with Gemini 4 Neon High, 16,384 output tokens, one model call each. The competitors received their core skill instructions; linked reference files were not loaded. Plaincraft's core and genre guidance were included. The original 48 outputs are in results/neon-r2-20261209.jsonl. See results/neon-r2-review.md for limitations and preliminary observations. The final rule revisions have not been independently re-evaluated.
+The four arms ran in separate official Gemini CLI 0.73.0 sessions with Gemini 4 Neon High, 16,384 output tokens, one model call each. The competitors received their core skill instructions; linked reference files were not loaded. Plaincraft's core and genre guidance were included (prompt token overhead in `results/neon-r2-public-metadata.json`: `7,492` input tokens for Plaincraft vs `6,260` for the unassisted baseline). The original 48 outputs are in results/neon-r2-20261209.jsonl. See results/neon-r2-review.md for limitations and preliminary observations. The final rule revisions have not been independently re-evaluated.
 
 Earlier Carbon pilot: three arms produced 36 outputs before the remaining arm was interrupted by quota. A first Neon attempt exhausted its output budget in reasoning; no valid outputs. Neither contributes to comparative conclusions.
+
+## Local verification commands
+
+All local scripts and tests run with the Python 3 standard library only (no third-party packages):
+
+```sh
+python3 -m unittest discover -s tests -v
+shasum -a 256 -c evals/heldout-candidates.sha256 evals/review-v03-candidates.sha256 evals/review-v04-candidates.sha256
+python3 skills/plaincraft/scripts/audit.py original.md revised.md
+```
+
+- `audit.py` is read-only and advisory only: it flags surface token changes and cliché signals, not semantic factuality, entity–value swaps (`A=10, B=20` → `A=20, B=10`), reversed negation, or AI authorship.
+- `blind_eval.py` prepares randomized blind packets (`prepare`), aggregates scores (`report`), and computes multi-rater reliability (`agreement`).
 
 To prepare anonymised output for review:
 
@@ -70,7 +83,7 @@ A matched 3-arm comparison (`baseline` vs `0.3.0` vs `0.4.0`) has been completed
 ### Matched comparison protocol
 
 - **Symmetric reference-file loading:** Every matched comparison must hold the base model, output-token budget, prompt framing, and reference-file access identical across compared arms. Either load linked reference files for all compared skills that ship them, or evaluate core `SKILL.md` only across all arms and disclose that restriction (never load references for Plaincraft while omitting them for peers, which was a limitation of the exploratory 0.2.0 pilot).
-- **Peer scope separation:** `V04-04` and `V04-05` test review-only mode, which is outside the design scope of rewrite-only anti-slop peers (such as `humanizer-zh` and `stop-slop`). Report the rewrite-compatible subset separately from multi-mode/review-only cases, or compare review-only cases against the unassisted base model and review-capable peers.
+- **Peer scope separation:** `V04-04` and `V04-05` test review-only mode, which is outside the design scope of rewrite-only anti-slop peers (such as `ai-zixun/humanizer-zh` from the historical 0.2.0 pilot or `hardikpandya/stop-slop`, whereas high-star peers such as `conorbronsdon/avoid-ai-writing` or `op7418/Humanizer-zh` document detect/review options). Report the rewrite-compatible subset separately from multi-mode/review-only cases, or compare review-only cases against the unassisted base model and review-capable peers.
 - **Post-benchmark skill disclosure:** After `review-v04-candidates.jsonl` was frozen and the 36 benchmark outputs were generated, only two minor non-structural skill-file edits were applied for `0.4.0-rc`: adding missing `translate` / `翻译` triggers to `skills/plaincraft/SKILL.md` frontmatter `description` and preserving `"在 120ms 以下"` in one bilingual example comparison in `skills/plaincraft/references/examples.md` instead of tightening `"以下"` to `"低于"`. The core `SKILL.md` body instructions, `references/editorial-contract.md`, and `references/genres.md` remain unchanged; the benchmark was not re-run after these two edits.
 
 ### Explicit `facts_pass` and task-mode rubric
@@ -96,3 +109,16 @@ The frozen prompt in `evals/review-v04-candidates.jsonl` (`V04-08`) is preserved
 3. If an output exceeds 20 Hanzi (or treats the cap as total characters) while preserving all 5 invariants, noting the length-vs-fidelity tradeoff is expected under `purpose_fit` (omitting the note lowers `purpose_fit`, not `facts_pass`).
 
 **Existing evaluations & sensitivity reporting:** Do **not** retrospectively edit frozen `V04-08` wording, checksums, or ratings produced by the blinded judge. Instead, explicitly disclose this unit-counting ambiguity as an evaluation limitation and report sensitivity both with `V04-08` included and with `V04-08` excluded (see [results/v04-report.md](results/v04-report.md): excluding `V04-08`, equal-weight means are `baseline` `4.7727`, `0.3.0` `4.7955`, `0.4.0` `4.8636`). Any future unfrozen benchmark revision should specify total characters (`20 个字符以内（含数字、字母与符号）`) and align the stated condition count.
+
+## Verified locally vs. open evaluation gaps
+
+| Status | Summary |
+| --- | --- |
+| **Verified locally** | 1. **56/56** automated unit tests pass (`tests/test_audit.py`: 39, `tests/test_blind_eval.py`: 17).<br>2. All **3** frozen candidate `.sha256` manifests pass verification (`heldout-candidates.sha256`, `review-v03-candidates.sha256`, `review-v04-candidates.sha256` [`508ac7d6...`]).<br>3. Completed `0.4.0-rc` matched 3-arm run (`baseline` / `0.3.0` / `0.4.0`, 36 outputs in `results/v04-neon-outputs.jsonl`, 36 blinded model ratings in `results/v04-carbon-ratings.jsonl`, summary in `results/v04-summary.json` and [results/v04-report.md](results/v04-report.md)), passing [Carbon final review](../research/carbon-v04-final.md).<br>4. Historical 0.2.0 4-arm pilot (48 outputs in `results/neon-r2-20261209.jsonl`, notes in [results/neon-r2-review.md](results/neon-r2-review.md)) archived and verified reblindable via `blind_eval.py prepare`. |
+| **Open gaps (no superiority claimed)** | 1. **Author-created set & single model judge:** `review-v04-candidates.jsonl` was written by the candidate developer and rated by one blinded model (`gemini-4-carbon`); multi-reviewer `agreement` and independent human blind ratings remain unmeasured.<br>2. **Case-level ambiguity & judge variance:** `V04-08` carries the Hanzi-vs-total-character ambiguity above, identical `baseline`/`0.3.0` outputs on `V04-08` differed on `restraint` (`4` vs `3`), and `0.4.0` showed concrete weaknesses on `V04-03`, `V04-05`, `V04-06`, and `V04-09`.<br>3. **Post-benchmark minor skill edits:** Adding `translate`/`翻译` to `SKILL.md` frontmatter and preserving `在 120ms 以下` in `references/examples.md` occurred after output generation without re-running the benchmark.<br>4. **Dataset, peer, and cross-model breadth:** `review-v03-candidates.jsonl` has no model outcomes yet; none of the six high-star primary direct peers tracked in [research/competitive-review.md](../research/competitive-review.md) have been run on `review-v04-candidates.jsonl`; only one generator model family (`gemini-4-neon`) was tested; full source auditing of high-star peers remains open.<br>5. **Live cross-client skill activation untested:** Local checks verify Python unit tests, frozen checksums, and evaluation scripts only; end-to-end installation, discovery, and natural-language activation of `skills/plaincraft/` across third-party Agent Skills hosts have not yet been live-tested (see [research/ux-discoverability.md](../research/ux-discoverability.md)). |
+
+## Exact release rerun
+
+[0.4.0 released commit and complete blinded rerun](results/v04-final/README.md); [0.4.1 initial candidate (HOLD)](results/v041-candidate/README.md). Historical `skills/plaincraft/` paths refer to the corresponding archived commit; current skill path is `skills/writeclean/`.
+
+[0.4.1 repaired candidate factual regression pass, 14/14](results/v041-repaired/README.md). Same tuned set, new outputs and reblinded control; no independent superiority claim.

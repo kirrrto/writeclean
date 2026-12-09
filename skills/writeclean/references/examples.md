@@ -47,8 +47,8 @@ English: A ran for 30 minutes at medium power; B ran for 45 minutes at high powe
 
 ## 长文：先修证据顺序
 给定资料：试点 30 人；使用率从 40% 升到 50%；同期培训方式也改变；尚无随机对照。
-建议结构：先交代试点结果，再交代同期变化与结论边界，最后说明下一步验证。
-示例：30 人试点中，使用率从 40% 升至 50%（提升 10 个百分点）。同期培训方式也有调整，暂不能将增长归因于产品更新。下一轮可通过对照试验进一步验证。
+建议结构：先交代试点结果，再交代同期变化与结论边界；不自行添加未要求的差值换算或实验设计建议。
+示例：30 人试点中，使用率从 40% 升至 50%。因同期调整了培训方式且缺乏随机对照，暂不能将增长归因于产品更新。
 
 ## 消除循环解释与空泛场景套话
 技术说明原文：运行 `npm test`，通过即表示这些测试通过，不保证线上零故障。
@@ -57,19 +57,36 @@ English: A ran for 30 minutes at medium power; B ran for 45 minutes at high powe
 避免：三档亮度随心切换，满足不同场景的用光需求（无依据的泛场景套话）。
 改稿：额定功率 5W，支持三档亮度调节；目前暂无实际续航测试数据。
 
-## 审稿模式：只给问题与可执行建议
+## 审稿模式：按底层问题合并去重，只给可执行建议
 请求：审稿这段产品页文案，指出未经证实的主张；不要整篇改写。
 原文：新固件把蓝牙配对耗时从 4 秒降到 2 秒，带来行业领先的稳定连接，彻底告别断连。
 审稿反馈：
-1. [高]“行业领先”缺少竞品对比数据与测试条件；若无第三方或可复现对比，应删除。
+1. [高]“带来行业领先的稳定连接”：配对提速不能直接推出连接更稳定，且“行业领先”缺少竞品对比与测试条件（同一句中的因果外推与领先宣称合并为一条，不重复拆项）；建议删除该表述或改为注明测试条件的实测稳定性数据。
 2. [高]“彻底告别断连”属于绝对化保证，缺少长期稳定性测试依据，建议改为可验证的实测指标或删去。
 3. [中]“从 4 秒降到 2 秒”若已有测试样本与设备型号，建议注明口径；无样本则标 `[待核]`。
 
 ## English: cut nominalization and protect baselines
 Source: Our team conducted an evaluation of checkout conversion, which experienced an increase from 2.0% to 3.0% following the Q2 update.
-Revision: After the Q2 update, checkout conversion rose from 2.0% to 3.0% (up 1.0 percentage point).
-Avoid: Checkout conversion increased by 1% (confuses percentage points with a 50% relative increase).
+Revision: After the Q2 update, checkout conversion rose from 2.0% to 3.0%.
+Avoid: Checkout conversion increased by 1% (confuses a 1.0 percentage-point gain with a 50% relative increase); also avoid inserting unsolicited derived deltas when the source already states exact endpoints.
 
 ## 中英混合：保持术语、状态与简洁
 原文：Release v1.4 已完成 staging 验证，P95 latency 维持在 120ms 以下，但 production rollout 尚未获得审批。
 改稿：v1.4 已通过 staging 验证，P95 latency 在 120ms 以下；production rollout 仍待审批。
+
+## 工程与发布说明：标题与分组匹配内容
+要点：小标题须准确概括所含条目；性能指标、资源/成本影响、验证命令与未决阻塞应分属恰当分组（条目很少时可用相符的宽标题或精简列表，而不必堆砌过重小标题或把成本与命令塞进“压测结果”等狭窄标题下）。
+
+## English: concise draft without extra TBD fields or nearby repetition
+Notes: Q3 warehouse audit complete for Site B. Final vendor rebate not finalized. Reopening date for dock 3 not confirmed.
+Revision: The Q3 warehouse audit for Site B is complete. The final vendor rebate is pending, and the reopening date for dock 3 has not been confirmed.
+Avoid: "The rebate is still pending, and the reopening date is still unconfirmed." (accidental nearby "still... still" repetition) or appending unrequested `[TBD: owner]` / `[TBD: next update]` lines beyond the notes.
+
+## 压缩时保留规范、条件、许可与禁止约束力
+原文：高压清洗机作业时，出口压力须维持在 10–12 MPa，喷枪不得对人，仅允许在排水区试喷。
+反例：高压清洗机作业：出口压力10–12 MPa，喷枪不对人，排水区试喷。（删去“须”“不得”“仅允许”，将强制、禁止与条件许可降格为无约束力的描述性速记。）
+改稿：高压清洗机作业时，出口压力须为 10–12 MPa，喷枪不得对人，仅可在排水区试喷。（若与硬性总字符上限不可调和，优先保留事实与上述规范约束，尽量压缩并用一句话说明字数冲突。）
+English:
+Source: During crane lifting operations, operators must remain inside the marked safety zone, suspended loads shall not pass overhead, and visitors may enter only when accompanied by a safety escort.
+Avoid: Crane lifts: operators in marked safety zone, no overhead suspended loads, visitors with safety escort. (drops `must`, `shall not`, and conditional `may ... only when` into descriptive shorthand)
+Revision: During crane lifts, operators must stay in the marked safety zone, suspended loads must not pass overhead, and visitors may enter only with a safety escort. (If a hard length limit is irreconcilable with preserving facts and modality, tighten maximally and add one concise conflict note.)

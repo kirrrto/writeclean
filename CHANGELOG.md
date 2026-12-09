@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 — 2026-12-10
+
+- Renamed Plaincraft to WriteClean (`writeclean`) with English-first and Chinese documentation; reinstall using `skills/writeclean/` and replace old skill identifier.
+- Targeted grouping, review deduplication, draft restraint, length-unit and normative modality safeguards; 62 tests, four frozen manifests. Initial candidate held for modality regressions; repaired candidate fact-pass 14/14 on the same tuned set. See [repaired evaluation](evals/results/v041-repaired/README.md) for remaining limitations.
+
 ## 0.4.0 — 2026-12-09
 
 - Refined `SKILL.md` and references for ordinary writing quality: aligned all six editing modes, improved English discovery, removed the marketing scenario-filler trigger observed in pilot case H05, addressed tautology and gratuitous churn (H04, H11, H12), and added guidance on comparison baselines (percentage points vs relative change), reader-knowledge calibration, long-form coherence, review-only citations, and conflict/length-tradeoff handling.

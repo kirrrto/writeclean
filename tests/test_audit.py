@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-p = Path(__file__).resolve().parents[1] / "skills/plaincraft/scripts/audit.py"
+p = Path(__file__).resolve().parents[1] / "skills/writeclean/scripts/audit.py"
 spec = importlib.util.spec_from_file_location("audit", p)
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
