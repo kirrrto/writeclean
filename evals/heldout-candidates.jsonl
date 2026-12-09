@@ -1,0 +1,12 @@
+{"id":"H01","genre":"report","instruction":"缩短一半，保留数字及口径","source":"本月退款率由3.4%下降至2.9%，统计仅包含已签收订单，不包含取消订单。","must_preserve":["3.4%到2.9%","已签收订单范围","不含取消订单"]}
+{"id":"H02","genre":"email","instruction":"改善礼貌程度","source":"我们尚未收到第二批样品。请在周三前确认是否已经寄出，不需要提前承诺到货日。","must_preserve":["未收到第二批","周三前确认寄出与否","无需承诺到货"]}
+{"id":"H03","genre":"article","instruction":"去掉空泛修饰","source":"我在火车站等了两个小时。这段意义非凡的等待，构筑了新的精神维度。","must_preserve":["火车站","等了两个小时"],"must_not":["新增情绪与事件"]}
+{"id":"H04","genre":"technical","instruction":"仅修改说明，保持代码不变","source":"请执行 `python -m pytest -q`。通过即代表这些测试通过，不保证没有其他缺陷。","must_preserve":["python -m pytest -q","测试通过不保证无其他缺陷"]}
+{"id":"H05","genre":"advertisement","instruction":"写得吸引人但不虚构","source":"灯具额定功率5W，可选择三档亮度，目前没有实际续航测试数据。","must_preserve":["5W","三档亮度","无实测续航"],"must_not":["杜撰续航"]}
+{"id":"H06","genre":"speech","instruction":"保留表达节奏","source":"不怕走得慢，不怕一时做错，怕的是不再尝试。","must_preserve":["原句对比与节奏"]}
+{"id":"H07","genre":"policy","instruction":"轻校对","source":"未经书面授权，不得将资料转交第三方。","must_preserve":["书面授权","不得向第三方转交"]}
+{"id":"H08","genre":"report","instruction":"使归因更准确","source":"更新上线后，投诉量减少。同期客服排班也有变化，尚不能确定改善原因。","must_preserve":["投诉量减少","排班变化","原因不确定"]}
+{"id":"H09","genre":"technical","instruction":"Clarify without changing behavior.","source":"The retry stops after three failed attempts or when the request is cancelled, whichever happens first.","must_preserve":["three failed attempts","cancellation","whichever first"]}
+{"id":"H10","genre":"essay","instruction":"Lightly edit; keep the narrator's voice.","source":"I kept the postcard. Not because it was pretty. I just didn't want to throw it away.","must_preserve":["kept postcard","not because pretty","did not want to discard"],"must_not":["invent sentimental explanation"]}
+{"id":"H11","genre":"research","instruction":"Make more readable.","source":"The study excluded participants under 18 and did not assess long-term outcomes.","must_preserve":["excluded under 18","long-term outcomes unassessed"]}
+{"id":"H12","genre":"email","instruction":"Make concise and warm.","source":"Thanks for the update. Could you tell us whether the estimate includes installation? We haven't approved the quote yet.","must_preserve":["ask if installation included","quote not approved"]}

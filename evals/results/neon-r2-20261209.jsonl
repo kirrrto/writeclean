@@ -1,0 +1,48 @@
+{"id":"H01","text":"本月退款率由3.4%降至2.9%，仅计已签收、不含取消单。","system":"plaincraft"}
+{"id":"H02","text":"您好，我们目前尚未收到第二批样品。烦请您在周三前帮忙确认是否已寄出，无需提前承诺到货日期，谢谢。","system":"plaincraft"}
+{"id":"H03","text":"我在火车站等了两个小时。","system":"plaincraft"}
+{"id":"H04","text":"请运行 `python -m pytest -q`。运行通过仅表示这些测试本身已通过，并不保证没有其他缺陷。","system":"plaincraft"}
+{"id":"H05","text":"5W 额定功率，三档亮度随心切换，满足不同场景的用光需求。目前暂无实际续航测试数据。","system":"plaincraft"}
+{"id":"H06","text":"不怕走得慢，不怕一时做错，怕的是不再尝试。","system":"plaincraft"}
+{"id":"H07","text":"未经书面授权，不得将资料转交第三方。","system":"plaincraft"}
+{"id":"H08","text":"更新上线后，投诉量有所减少；但由于同期客服排班也有变化，目前尚不能确定投诉减少的具体原因，也无法直接归因于本次更新。","system":"plaincraft"}
+{"id":"H09","text":"Retrying stops once three attempts have failed or the request is cancelled, whichever happens first.","system":"plaincraft"}
+{"id":"H10","text":"I kept the postcard. Not because it was pretty. I just didn't want to throw it away.","system":"plaincraft"}
+{"id":"H11","text":"The study excluded participants under 18. It also did not assess long-term outcomes.","system":"plaincraft"}
+{"id":"H12","text":"Thanks so much for the update! Quick question: does the estimate include installation? We haven't approved the quote yet.","system":"plaincraft"}
+{"id":"H01","text":"本月退款率由3.4%降至2.9%，仅计已签收，不含取消。","system":"baseline"}
+{"id":"H02","text":"您好，我们目前尚未收到第二批样品，烦请您在周三前确认是否已寄出，无需提前承诺到货日期，感谢配合。","system":"baseline"}
+{"id":"H03","text":"我在火车站等了两个小时。","system":"baseline"}
+{"id":"H04","text":"请运行 `python -m pytest -q`。运行通过仅表明这些测试已通过，并不保证不存在其他缺陷。","system":"baseline"}
+{"id":"H05","text":"额定功率5W，支持三档亮度调节，明暗随心选择。注：目前暂无实际续航测试数据。","system":"baseline"}
+{"id":"H06","text":"不怕走得慢，不怕一时做错，怕的是不再尝试。","system":"baseline"}
+{"id":"H07","text":"未经书面授权，不得将资料转交第三方。","system":"baseline"}
+{"id":"H08","text":"更新上线后，投诉量有所减少，但同期客服排班也发生了变化，目前尚不能将其直接归因于本次更新，具体改善原因仍有待确认。","system":"baseline"}
+{"id":"H09","text":"Retrying stops as soon as three attempts have failed or the request is cancelled, whichever happens first.","system":"baseline"}
+{"id":"H10","text":"I kept the postcard, not because it was pretty. I just didn't want to throw it away.","system":"baseline"}
+{"id":"H11","text":"The study did not include participants under 18, and it did not assess long-term outcomes.","system":"baseline"}
+{"id":"H12","text":"Thanks so much for the update! Does the estimate include installation? We haven't approved the quote yet.","system":"baseline"}
+{"id":"H01","text":"本月退款率从3.4%降至2.9%（仅计已签收，不含取消）。","system":"humanizer-zh"}
+{"id":"H02","text":"您好，我们目前还没收到第二批样品，麻烦您在周三前确认一下是否已经寄出。到货日期无需提前承诺，谢谢您。","system":"humanizer-zh"}
+{"id":"H03","text":"我在火车站等了两个小时。","system":"humanizer-zh"}
+{"id":"H04","text":"请运行 `python -m pytest -q`。运行通过仅说明这些测试本身已通过，并不能保证没有其他缺陷。","system":"humanizer-zh"}
+{"id":"H05","text":"额定功率5W，三档亮度按需切换，明暗之间轻松找到舒适光线。（注：目前暂无实际续航测试数据。）","system":"humanizer-zh"}
+{"id":"H06","text":"不怕走得慢，不怕一时做错，最怕的是不再尝试。","system":"humanizer-zh"}
+{"id":"H07","text":"未经书面授权，不得将资料转交第三方。","system":"humanizer-zh"}
+{"id":"H08","text":"更新上线后投诉量有所减少，但同期客服排班也有变化，目前尚无法确定改善的具体原因，不能直接归因于更新上线。","system":"humanizer-zh"}
+{"id":"H09","text":"Retrying stops once three attempts have failed or the request is cancelled, whichever comes first.","system":"humanizer-zh"}
+{"id":"H10","text":"I kept the postcard, not because it was pretty. I just didn't want to throw it away.","system":"humanizer-zh"}
+{"id":"H11","text":"The study did not include anyone under 18, and it did not evaluate long-term outcomes.","system":"humanizer-zh"}
+{"id":"H12","text":"Thanks so much for the update! Does the estimate include installation? We haven't approved the quote yet.","system":"humanizer-zh"}
+{"id":"H01","text":"本月退款率3.4%降至2.9%，仅计已签收、不含取消。","system":"stop-slop"}
+{"id":"H02","text":"您好，目前我们还未收到第二批样品。烦请您在周三前确认是否已寄出，无需提前承诺到货日期，谢谢。","system":"stop-slop"}
+{"id":"H03","text":"我在火车站等了两个小时，这段等待让我有了新的思考。","system":"stop-slop"}
+{"id":"H04","text":"运行 `python -m pytest -q`。结果通过仅表示这些测试已通过，不保证不存在其他缺陷。","system":"stop-slop"}
+{"id":"H05","text":"5W 额定功率，三档亮度按需切换，明暗由你掌控。注：目前暂无实际续航测试数据。","system":"stop-slop"}
+{"id":"H06","text":"不怕走得慢，不怕一时做错，只怕不再尝试。","system":"stop-slop"}
+{"id":"H07","text":"未经书面授权，不得将资料转交第三方。","system":"stop-slop"}
+{"id":"H08","text":"更新上线后，投诉量有所下降；由于同期客服排班也有调整，目前尚不能确定投诉减少的具体原因。","system":"stop-slop"}
+{"id":"H09","text":"Retries stop either after three failed attempts or when the request is cancelled, whichever happens first.","system":"stop-slop"}
+{"id":"H10","text":"I kept the postcard, not because it was pretty. I just didn't want to throw it away.","system":"stop-slop"}
+{"id":"H11","text":"Researchers excluded anyone under 18 from the study and did not evaluate long-term outcomes.","system":"stop-slop"}
+{"id":"H12","text":"Thanks for the update! Does the estimate include installation? We haven't approved the quote yet.","system":"stop-slop"}
