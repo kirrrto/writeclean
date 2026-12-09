@@ -4,6 +4,8 @@
 
 **让文字清楚、可信、有声音。**
 
+当前版本：0.3.0。完善事实对应与编辑范围约束，增强本地审计与评测完整性。
+
 素文是面向写作与文本编辑的开源 Agent Skill，适合中文、英文及中英混合的文章、工作报告、商务邮件、产品文案和技术说明。它不是聊天人设，也不依赖某个模型或专用服务。
 
 ## 为什么做素文
@@ -53,7 +55,9 @@ python3 -m unittest discover -s tests -v
 python3 skills/plaincraft/scripts/audit.py original.md revised.md
 ```
 
-审计脚本仅报告文本变化和需要检查的表达，不是事实验证器，也不是 AI 作者检测器。当前版本基于真实的 12 题、4 组、48 份输出试验（Gemini 4 Neon High）。与无 Skill、Humanizer-zh、Stop Slop 在同模型同任务条件下进行核心提示词对照。该小样本试验未经独立人工盲评，不能证明素文领先；结果见 [评测报告](evals/results/neon-r2-review.md) 及 [原始输出](evals/results/neon-r2-20261209.jsonl)。
+审计脚本仅报告文本变化和需要检查的表达，不是事实验证器，也不是 AI 作者检测器。此前 0.2.0 的规则基于真实的 12 题、4 组、48 份输出试验（Gemini 4 Neon High）。与无 Skill、Humanizer-zh、Stop Slop 在同模型同任务条件下进行核心提示词对照。该小样本试验未经独立人工盲评，不能证明素文领先；结果见 [评测报告](evals/results/neon-r2-review.md) 及 [原始输出](evals/results/neon-r2-20261209.jsonl)。
+
+0.3.0 新增 12 条针对性评测候选（尚未运行模型对照），以及 28 项自动化代码测试。特别注意：相同的数字集合不代表数据与对象的对应关系正确。
 
 ## 项目结构
 

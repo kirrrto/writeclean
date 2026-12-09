@@ -19,3 +19,9 @@ python3 evals/blind_eval.py report /tmp/key.jsonl ratings.jsonl
 ```
 
 Reviewers must be independent of sample development and blinded to system identity. A complete matrix is required. No independent human ratings are included. Avoid treating detector scores as writing quality.
+
+## 0.3.0 follow-up
+
+The new `review-v03-candidates.jsonl` is a frozen **author-created candidate set**, not a validated independent holdout. It targets entity–value swaps, conditions, complex comparisons, restricted editing scope and bilingual claims. Its SHA-256 manifest records the exact input file. There are no fresh model outputs or human preference ratings for this set yet. Run a matched comparison of the actual installed 0.2.0 and 0.3.0 skills with the same model, budgets and reference access before making a quality claim.
+
+The report now includes fact-pass rate, all-output dimension means, and means conditional on factual pass (null if none pass). Never rank a system by the latter alone: failed outputs must remain visible, and conditional averages compare different subsets.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-09
+
+- Editorial contract for stronger semantic preservation and proportional editing.
+- English discovery and bilingual examples; targeted long-form guidance.
+- Audit now covers common technical units, English quotes, Markdown code fences and URL punctuation; explicitly documents semantic limitations.
+- Evaluation validates duplicate/incomplete keys and separates fact-pass rates from style ratings.
+- Added 15 regression tests (28 total) and a frozen 12-case follow-up candidate set. No new model superiority claim.
+
 ## 0.2.0 — 2026-12-09
 
 Initial public preview.

@@ -28,3 +28,24 @@
 ## 舆情与报告
 原文：众多用户纷纷表示该产品质量存在问题。
 改稿：若有样本，请列明评论数量、问题类别、时间与选择方法；无样本则保留待核判断，不能把“众多”改成编造的数字。
+
+## English: preserve status and register
+Source: We can ship the samples after approval, but the revised quote has not been approved.
+Revision: We can ship the samples once the revised quote is approved. Approval is still pending.
+Avoid: We'll ship the samples shortly.
+
+## English: don't force a rewrite
+Source: I left the light on. Just in case.
+Instruction: Light copyedit; preserve the narrator's voice.
+Revision: I left the light on. Just in case.
+The fragment serves the author; not every incomplete sentence needs correction.
+
+## 中英双语：数据与口径绑定
+原文：A 在中档运行 30 分钟；B 在高档运行 45 分钟。
+English: A ran for 30 minutes at medium power; B ran for 45 minutes at high power.
+不能用这组不同工况的数据直接下结论说 B 的续航更好。
+
+## 长文：先修证据顺序
+给定资料：试点 30 人；使用率从 40% 升到 50%；同期培训方式也改变；尚无随机对照。
+建议结构：先交代试点结果，再交代同期变化与结论边界，最后说明下一步验证。
+示例：30 人试点中，使用率从 40% 升至 50%。同期培训方式也有调整，暂不能将增长归因于产品更新。下一轮可通过对照试验进一步验证。

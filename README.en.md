@@ -4,6 +4,8 @@ English · [简体中文](README.md)
 
 **Make writing clear, trustworthy, and distinctive.**
 
+Current version: 0.3.0. Stronger semantic preservation, scoped editing, local audits and evaluation integrity.
+
 Plaincraft is an open-source Agent Skill for writing and editing Chinese, English, and bilingual documents: articles, reports, business correspondence, product copy, and technical explanations. It is not a conversational persona or a model-specific service.
 
 ## Why Plaincraft?
@@ -53,7 +55,9 @@ python3 -m unittest discover -s tests -v
 python3 skills/plaincraft/scripts/audit.py original.md revised.md
 ```
 
-The audit script flags text changes for review; it is not a fact verifier or AI authorship detector. This version was informed by a real 12-case, four-arm pilot with 48 outputs (Gemini 4 Neon High), comparing core prompts for Plaincraft, Humanizer-zh, Stop Slop, and an unassisted baseline under the same model and tasks. This small pilot has no independent human blind ratings and does not establish superiority. Read the [evaluation report](evals/results/neon-r2-review.md) and [raw outputs](evals/results/neon-r2-20261209.jsonl).
+The audit script flags text changes for review; it is not a fact verifier or AI authorship detector. The 0.2.0 rules were informed by a real 12-case, four-arm pilot with 48 outputs (Gemini 4 Neon High), comparing core prompts for Plaincraft, Humanizer-zh, Stop Slop, and an unassisted baseline under the same model and tasks. This small pilot has no independent human blind ratings and does not establish superiority. Read the [evaluation report](evals/results/neon-r2-review.md) and [raw outputs](evals/results/neon-r2-20261209.jsonl).
+
+Version 0.3.0 adds 12 targeted evaluation candidates (not yet run with models) and 28 automated code tests. Matching numbers alone cannot establish that values are attached to the correct entities.
 
 ## Layout
 
