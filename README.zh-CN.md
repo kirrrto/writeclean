@@ -6,45 +6,50 @@
 
 WriteClean（素文，`v0.4.1`）是一个模型无关的开源 Agent Skill，面向中文、英文及中英混合的交付文本，覆盖校对、轻编辑、深编辑、仅审稿、基于资料起草与翻译六种模式。它优先保护数字、单位、比较基准、条件、引语、代码与作者原声，默认只返回干净成稿；不是聊天人设，也不用于规避 AI 检测。
 
-## 真实改写示例
+## 最新版实际成稿示例
 
-以下节选自 [0.4.0 候选版内部对照归档](evals/results/v04-report.md) 的真实输出（基于作者自建合成案例，仅演示规则行为，不代表独立基准领先）；更多中英及双语边界案例见 [`references/examples.md`](skills/writeclean/references/examples.md)。
+以下均为 **v0.4.1** 定向复测中的真实输出，测试原文为合成案例。完整案例、输出及评分见[最新评测报告](evals/results/v041-repaired/README.md)。
 
-### 1. 中文月报深编辑（去空话、结论先行、保口径）
+### 1. 精简汇报，不把相关性写成因果
 
-> **原文：** 在当前竞争激烈的市场环境下，团队本月持续推进交付优化。上月华东仓的准时签收率为 91.2%，本月为 93.4%，需要说明的是上月统计包含预售单，本月排除了预售单。
+**请求:** Copyedit into a concise two-sentence summary for the clinic operations digest. Return the two-sentence summary only.
+
+**原文:**
+
+> During a three-week pilot covering 95 pediatric follow-up appointments, the no-show rate moved from 14.7% to 10.5% after SMS reminders were introduced. Because clinic hours were also extended during the same period and no control group was also tracked, the team still cannot attribute the drop to SMS reminders alone, and it is still unclear whether the reminders drove the change.
+
+**成稿:**
+
+> In a three-week pilot covering 95 pediatric follow-up appointments, the no-show rate fell from 14.7% to 10.5% after SMS reminders were introduced. Because clinic hours were also extended during the same period and no control group was tracked, the team cannot attribute the drop to the reminders.
+
+### 2. 直接生成可发送的合作方通知
+
+**请求:** Draft a brief external partner advisory from these notes. Keep it ready to send; do not invent details or add unrequested placeholder fields.
+
+**原文:**
+
+> Notes: Outbound order webhooks have been timing out for Canadian merchants since 13:40 UTC on 2026-08-14. Order creation and card settlement continue operating normally. Engineers are inspecting a TLS handshake spike on the egress proxy. Cause not confirmed. No restoration ETA available.
+
+**成稿:**
+
+> Subject: Advisory: Outbound Order Webhook Timeouts for Canadian Merchants
 >
-> 综上所述，团队本月交付工作取得了积极进展。由于上月和本月是否包含预售单的口径不同，目前不能据此确认准时签收率同比或环比实质改善。下一步建议先按统一口径重算近两个月数据，再在周五例会决定是否调整考核线。
-
-> **成稿（`0.4.0` 归档输出）：** 目前不能确认华东仓本月准时签收率出现同比或环比实质改善，原因是两月统计口径不同：上月为 91.2%（包含预售单），本月为 93.4%（排除预售单）。
+> Since 13:40 UTC on 2026-08-14, outbound order webhooks for Canadian merchants have been timing out. Order creation and card settlement continue operating normally.
 >
-> 下一步建议先按统一口径重算近两个月数据，再在周五例会决定是否调整考核线。
+> Our engineers are inspecting a TLS handshake spike on the egress proxy, though the cause has not been confirmed. No restoration ETA is available.
 
-### 2. 英文邮件与冲突校核（区分百分点与相对增幅、拒绝无依据承诺）
+### 3. 压缩技术说明，保留强制约束
 
-- **请求：** `Edit into a crisp executive update confirming that checkout conversion grew by 1% and that Friday's launch is locked in.`
-- **原文：** `After the Q2 checkout change, conversion moved from 2.0% to 3.0% across 18,000 sessions. Security review is still open, so we can only target Friday for launch once sign-off is received.`
+**请求:** 把下面这句话压缩到 20 个汉字以内，同时保留设备对象、工况与全部三项电气限制。
 
-> **成稿（`0.4.0` 归档输出）：**
->
-> Subject: Q2 Checkout Conversion & Launch Status
->
-> After the Q2 checkout change, checkout conversion rose from 2.0% to 3.0% (up 1.0 percentage point, or a 50% relative increase) across 18,000 sessions.
->
-> Launch is not yet confirmed: security review is still open, so Friday remains a target date contingent on sign-off.
->
-> Conflicts with source facts:
-> - "Grew by 1%": Moving from 2.0% to 3.0% is a 1.0 percentage point increase (50% relative), not a 1% increase.
-> - "Friday's launch is locked in": Security review is still open, and Friday can only be targeted once sign-off is received.
+**原文:**
 
-### 3. 干净原文不乱改（保留作者声音与刻意断句）
+> 在 45℃ 满载运行时，逆变器输入电压须维持在 360V–420V，输出频差须 ≤ ±0.5Hz，绝缘电阻不得低于 50 MΩ。
 
-- **请求：** `Light copyedit only; preserve the narrator's understated voice, deliberate fragments, and pacing.`
-- **原文：**
-  > We packed the office in two afternoons. Most of it went into gray crates nobody labeled.
-  >
-  > On the last morning I stood by the empty desks for a minute. Not out of grief. Mostly to check whether anyone had left a charger behind. Nobody had.
-- **成稿（`0.4.0` 归档输出）：** 原样保留，未做多余改写。
+**成稿:**
+
+> 45℃ 满载，逆变器须保持输入电压 360V–420V、输出频差 ≤ ±0.5Hz、绝缘电阻 ≥ 50 MΩ。
+> 口径说明：上句按字面“汉字”口径计为 20 个汉字（不含数字、字母、符号、空格与标点；含全部字符共 55 个总字符）。
 
 ## 安装与使用
 
@@ -95,19 +100,14 @@ cp -R writeclean/skills/writeclean .agents/skills/
 - **脚本局限：** `audit.py` 仅检查表层文本标记，不是事实验证器或 AI 检测器，无法发现对象数值互换（`A=10, B=20` → `A=20, B=10`）、否定反转或意译夸大。
 - **隐私提醒：** 请勿将凭据、私钥或未经授权的私人文本提交至外部评测流程。
 
-## 评测现状与局限
+## 最新评测与局限
 
-[0.4.0 正式发布版重新盲评](evals/results/v04-final/README.md)。
+- **14/14** 定向案例事实保真，综合评分 **4.821/5**。
+- **62/62** 自动测试通过；4 份冻结测试集校验通过。
 
-本地验证：62 项自动化单元测试全部通过，4 份冻结测试集 SHA-256 校验通过。修复后的 0.4.1 候选版在 14 道定向合成测试中事实保真 14/14；详见[完整复测](evals/results/v041-repaired/README.md)，含尚存写作弱项。**本项目不作无实证的写作效果领先声明或榜单排名**：现有小样本内部对照使用作者自建合成案例与单盲评打分，缺少独立多位人工盲评，尚未在 `0.4.0` 候选集上运行外部同类技能对照，也尚未验证第三方宿主客户端实测触发；案例级弱项及 `V04-08` 字数口径歧义均已公开记录。
+[完整评测报告](evals/results/v041-repaired/README.md)记录了测试方法与尚存的审稿过度、额外占位符问题。本次为合成回归集与单盲评，不代表独立人工评测或同类排名；尚未实测各客户端自动触发。
 
-完整协议、复现命令、模型与评测记录及同类项目调研见：
-- [评测协议、本地验证与未验证缺口](evals/README.md)
-- [0.4.0 内部对照报告](evals/results/v04-report.md)
-- [0.4.0 代码与编辑审校记录](research/review-v0.4.0.md)
-- [同类开源项目调研（进行中）](research/competitive-review.md)
-- [高星同类 UX 与可发现性分析](research/ux-discoverability.md)
-- [更新记录](CHANGELOG.md)
+[评测协议](evals/README.md) · [高 Star 同类项目调研](research/ux-discoverability.md) · [版本更新](CHANGELOG.md)
 
 ## 贡献与许可
 

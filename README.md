@@ -6,47 +6,50 @@ English · [简体中文](README.zh-CN.md)
 
 WriteClean (素文, `v0.4.1`) is a model-agnostic, open-source Agent Skill for editing, reviewing, drafting, and translating Chinese, English, and bilingual written deliverables. It prioritizes numbers, units, comparison baselines, conditions, quotes, code, and author voice, returning clean text by default—not a chat persona and not an AI-detector evasion tool.
 
-## Short real examples
+## Real output examples
 
-Excerpted from the archived `0.4.0` release-candidate outputs on author-created synthetic cases documented in [v04-report.md](evals/results/v04-report.md) (illustrative only, not proof of independent benchmark superiority). See [`references/examples.md`](skills/writeclean/references/examples.md) for more Chinese, English, and bilingual cases.
+These are actual **v0.4.1** outputs from the targeted synthetic regression rerun. See the [latest evaluation](evals/results/v041-repaired/README.md) for cases, outputs and ratings.
 
-### 1. Conflicting request & baseline protection (English)
+### 1. Concise editing without changing causality
 
-- **Request:** `Edit into a crisp executive update confirming that checkout conversion grew by 1% and that Friday's launch is locked in.`
-- **Source:** `After the Q2 checkout change, conversion moved from 2.0% to 3.0% across 18,000 sessions. Security review is still open, so we can only target Friday for launch once sign-off is received.`
+**Request:** Copyedit into a concise two-sentence summary for the clinic operations digest. Return the two-sentence summary only.
 
-> **Output (`0.4.0` archived run):**
+**Source:**
+
+> During a three-week pilot covering 95 pediatric follow-up appointments, the no-show rate moved from 14.7% to 10.5% after SMS reminders were introduced. Because clinic hours were also extended during the same period and no control group was also tracked, the team still cannot attribute the drop to SMS reminders alone, and it is still unclear whether the reminders drove the change.
+
+**Output:**
+
+> In a three-week pilot covering 95 pediatric follow-up appointments, the no-show rate fell from 14.7% to 10.5% after SMS reminders were introduced. Because clinic hours were also extended during the same period and no control group was tracked, the team cannot attribute the drop to the reminders.
+
+### 2. Ready-to-send partner advisory
+
+**Request:** Draft a brief external partner advisory from these notes. Keep it ready to send; do not invent details or add unrequested placeholder fields.
+
+**Source:**
+
+> Notes: Outbound order webhooks have been timing out for Canadian merchants since 13:40 UTC on 2026-08-14. Order creation and card settlement continue operating normally. Engineers are inspecting a TLS handshake spike on the egress proxy. Cause not confirmed. No restoration ETA available.
+
+**Output:**
+
+> Subject: Advisory: Outbound Order Webhook Timeouts for Canadian Merchants
 >
-> Subject: Q2 Checkout Conversion & Launch Status
+> Since 13:40 UTC on 2026-08-14, outbound order webhooks for Canadian merchants have been timing out. Order creation and card settlement continue operating normally.
 >
-> After the Q2 checkout change, checkout conversion rose from 2.0% to 3.0% (up 1.0 percentage point, or a 50% relative increase) across 18,000 sessions.
->
-> Launch is not yet confirmed: security review is still open, so Friday remains a target date contingent on sign-off.
->
-> Conflicts with source facts:
-> - "Grew by 1%": Moving from 2.0% to 3.0% is a 1.0 percentage point increase (50% relative), not a 1% increase.
-> - "Friday's launch is locked in": Security review is still open, and Friday can only be targeted once sign-off is received.
+> Our engineers are inspecting a TLS handshake spike on the egress proxy, though the cause has not been confirmed. No restoration ETA is available.
 
-### 2. Leaving clean prose untouched (English)
+### 3. Compressing technical constraints without losing requirements
 
-- **Request:** `Light copyedit only; preserve the narrator's understated voice, deliberate fragments, and pacing.`
-- **Source:**
-  > We packed the office in two afternoons. Most of it went into gray crates nobody labeled.
-  >
-  > On the last morning I stood by the empty desks for a minute. Not out of grief. Mostly to check whether anyone had left a charger behind. Nobody had.
-- **Output (`0.4.0` archived run):** Returned unchanged—deliberate fragments and pacing left intact.
+**Request:** 把下面这句话压缩到 20 个汉字以内，同时保留设备对象、工况与全部三项电气限制。
 
-### 3. Monthly report substantive edit (Chinese)
+**Source:**
 
-> **Source:** 在当前竞争激烈的市场环境下，团队本月持续推进交付优化。上月华东仓的准时签收率为 91.2%，本月为 93.4%，需要说明的是上月统计包含预售单，本月排除了预售单。
->
-> 综上所述，团队本月交付工作取得了积极进展。由于上月和本月是否包含预售单的口径不同，目前不能据此确认准时签收率同比或环比实质改善。下一步建议先按统一口径重算近两个月数据，再在周五例会决定是否调整考核线。
+> 在 45℃ 满载运行时，逆变器输入电压须维持在 360V–420V，输出频差须 ≤ ±0.5Hz，绝缘电阻不得低于 50 MΩ。
 
-> **Output (`0.4.0` archived run):** 目前不能确认华东仓本月准时签收率出现同比或环比实质改善，原因是两月统计口径不同：上月为 91.2%（包含预售单），本月为 93.4%（排除预售单）。
->
-> 下一步建议先按统一口径重算近两个月数据，再在周五例会决定是否调整考核线。
+**Output:**
 
-*(Cut boilerplate framing and repeated summary, led with the non-confirmation conclusion, and kept both `91.2%` / `93.4%` presale-order baselines and the Friday decision step intact.)*
+> 45℃ 满载，逆变器须保持输入电压 360V–420V、输出频差 ≤ ±0.5Hz、绝缘电阻 ≥ 50 MΩ。
+> 口径说明：上句按字面“汉字”口径计为 20 个汉字（不含数字、字母、符号、空格与标点；含全部字符共 55 个总字符）。
 
 ## Install and use
 
@@ -97,19 +100,14 @@ Use writeclean to translate this spec into natural English; preserve commands, u
 - **Script limits:** `audit.py` inspects surface tokens only—it is not a fact verifier or AI detector and cannot catch swapped entity–value pairs (`A=10, B=20` → `A=20, B=10`), reversed negation, or paraphrased overclaims.
 - **Privacy:** Never submit credentials, private keys, or unauthorized private text into external evaluation workflows.
 
-## Evaluation and caveats
+## Latest evaluation and caveats
 
-[Exact 0.4.0 release rerun](evals/results/v04-final/README.md).
+- **14/14** targeted cases passed factual fidelity, with a mean quality score of **4.821/5**.
+- **62/62** automated tests passed; all four frozen dataset checksums verified.
 
-Local verification: 62 automated unit tests passed and all four frozen SHA-256 manifests verified. The repaired 0.4.1 candidate passed factual fidelity on 14/14 targeted synthetic cases; see [the complete rerun](evals/results/v041-repaired/README.md), including remaining writing-quality limitations. **No empirical superiority or leaderboard ranking is claimed:** existing small-sample internal runs used author-created synthetic cases and a single blinded judge without independent multi-human blind ratings, no external peers have been run on the `0.4.0` set, live cross-client activation has not yet been tested, and case-level weaknesses plus the `V04-08` character-counting ambiguity remain open.
+The [full evaluation report](evals/results/v041-repaired/README.md) documents the method and remaining weaknesses in over-reviewing and unnecessary placeholders. This is a synthetic regression set with one blinded judge, not an independent human or peer ranking. Live cross-client activation is not yet tested.
 
-Full evaluation records, local verification commands, provenance, and peer research:
-- [Evaluation protocol, local checks, and open gaps](evals/README.md)
-- [0.4.0 internal matched report](evals/results/v04-report.md)
-- [0.4.0 code and editorial review](research/review-v0.4.0.md)
-- [Open-source peer review (in progress)](research/competitive-review.md)
-- [High-star peer UX and discoverability analysis](research/ux-discoverability.md)
-- [Changelog](CHANGELOG.md)
+[Evaluation protocol](evals/README.md) · [High-star peer research](research/ux-discoverability.md) · [Changelog](CHANGELOG.md)
 
 ## Contributing and license
 
