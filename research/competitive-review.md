@@ -4,19 +4,26 @@ This is not a leaderboard. A repository's claims, stars or examples are not inde
 
 | Project | Verified source | Observed approach | Review status / next question |
 |---|---|---|---|
-| humanizer | https://github.com/blader/humanizer | pattern taxonomy plus before/after examples | initial SKILL review; test overediting and factual shifts |
-| Humanizer-zh | https://github.com/ai-zixun/humanizer-zh | Chinese adaptation | initial SKILL review; check localization and register |
-| stop-slop | https://github.com/hardikpandya/stop-slop | concise direct prose and anti-patterns | initial SKILL review; test necessary repetition |
-| stop-slop-zh | https://github.com/y10reo/stop-slop-zh | scenario selection, structure, claims and evidence boundaries | README/SKILL examined; distinguish variants by owner |
-| shuorenhua | https://github.com/MrGeDiao/shuorenhua | Chinese-first editing across scenarios | repository and changelog located; inspect precision and scope |
-| qu-ai-wei | https://github.com/LifelongLazyLearner/qu-ai-wei | Chinese rewrite retaining meaning, formality and source voice | README located; inspect operational rules |
-| anti-slop-writing | https://github.com/adewale/anti-slop-writing | rhetorical structure, evidence, genre and useful exceptions | skill located; assess against legitimate rhetoric |
-| writing-agent | https://github.com/dongbeixiaohuo/writing-agent | multi-stage long-form workflow | workflow-producer located; test overhead for short tasks |
-| agent-style | https://github.com/yzhao062/agent-style | technical prose rules | identified; inspect source before judging |
-| taste-skill | https://github.com/Leonxlnx/taste-skill | primarily UI design taste | identified; classify as adjacent, not direct text-editor benchmark |
+| humanizer | https://github.com/blader/humanizer | pattern taxonomy plus before/after examples | initial `SKILL.md` review; test overediting and factual shifts |
+| Humanizer-zh | https://github.com/ai-zixun/humanizer-zh | Chinese adaptation | initial `SKILL.md` review (core-prompt arm in 0.2.0 pilot); check localization and register |
+| stop-slop | https://github.com/hardikpandya/stop-slop | concise direct prose and anti-patterns | initial `SKILL.md` review (core-prompt arm in 0.2.0 pilot); test necessary repetition |
+| stop-slop-zh | https://github.com/y10reo/stop-slop-zh | reported scenario selection, structure, claims and evidence boundaries (search summary only, unverified) | incomplete: `SKILL.md` returned 404 on source connector (no pinned full source inspection); distinguish variants by owner |
+| shuorenhua | https://github.com/MrGeDiao/shuorenhua | Chinese-first editing across scenarios (repository/changelog located only) | incomplete: `SKILL.md` returned 404 on source connector; full source inspection pending |
+| qu-ai-wei | https://github.com/LifelongLazyLearner/qu-ai-wei | Chinese rewrite with explicit scope, claim logic, and quote-binding rules | `SKILL.md` blob `2ae34cb2dcf6c9bc39c44634c32181389b75684a` inspected; assess short-text explanation overhead |
+| anti-slop-writing | https://github.com/adewale/anti-slop-writing | paragraph relations, rhetorical structure, and meaningful vs. decorative emphasis | `SKILL.md` blob `7bd4d9cb25c6ec1ac37ba0dbebab77d84a65e40d` inspected; test on formal prose and authentic rhetoric |
+| writing-agent | https://github.com/dongbeixiaohuo/writing-agent | multi-stage long-form workflow (research, drafting, review, reader testing, fact check) | `workflow-producer` entry inspected; test overhead for short tasks |
+| agent-style | https://github.com/yzhao062/agent-style | technical prose rules | identified; full source inspection pending |
+| taste-skill | https://github.com/Leonxlnx/taste-skill | primarily UI design taste | identified; adjacent/out-of-scope (not a direct text-editor benchmark) |
 | humanize-mba-text-skill | https://github.com/stephenlzc/humanize-mba-text-skill | sentence-location review and academic writing conventions | README located; assess legitimate hedging and citations |
+| writing-style-skill | ambiguous: `lout33/writing-style-skill`, `jzOcb/writing-style-skill`, `lovstudio/writing-style-skill` | author-authorized personal style profiles / corpus audit | ambiguous name across three repos; adjacent/out-of-scope for universal rewriting |
+| nuwa-skill | https://github.com/alchaincyf/nuwa-skill | persona / mental-model profile generation | canonical source located; adjacent/out-of-scope (no third-party identity imitation) |
+| De-AI-Prompt-Enhancer | https://github.com/OUBIGFA/De-AI-Prompt-Enhancer-Writer-Booster-SKILL | detector-oriented prompt enhancement | located; adjacent/out-of-scope (detector gaming excluded from quality target) |
+| AIGC_text_detector | https://github.com/yuchuantian/aigc_text_detector | AI text detection research | located; adjacent/out-of-scope (detector, not editor) |
+| openai-detector | candidate https://github.com/promptslab/openai-detector (ambiguous name) | detector / classifier | candidate located; adjacent/out-of-scope (detector, not direct comparator) |
+| AIWriteX | candidate https://github.com/iniwap/AIWriteX | content creation, formatting, and distribution ecosystem | candidate located; full source review pending |
+| oh-story-claudecode | candidate https://github.com/qin1473692580-ux/oh-story-claudecode | genre-specific fiction workflow | candidate located; full source review pending |
 
-Further names to resolve, not yet reviewed: ai-flavor-remover, nuwa-skill, writing-style-skill, ai-flavor-remover, chatgpt-comparison-detection, AIGC_text_detector, openai-detector, WRITING.md, De-AI-Prompt-Enhancer, humanize-text, oh-story-claudecode, AIWriteX.
+Further unresolved names, not yet located or reviewed: ai-flavor-remover, chatgpt-comparison-detection, WRITING.md, humanize-text.
 
 ## Release gate
 - No claim of superior quality without controlled apples-to-apples test; use same base model, source text, requested register and budget.

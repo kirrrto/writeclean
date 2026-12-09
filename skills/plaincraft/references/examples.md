@@ -7,7 +7,7 @@
 
 ## 保留重要的否定与条件
 原文：在 25℃、中等档位下，样机连续运行 45 分钟；尚未验证低温续航。
-改稿：样机在 25℃、中档条件下运行了 45 分钟。低温续航仍待测试。
+改稿：样机在 25℃、中档下连续运行 45 分钟。低温续航仍待测试。
 反例：续航达到45分钟，适合任何天气。
 
 ## 保留合理专业格式
@@ -48,4 +48,28 @@ English: A ran for 30 minutes at medium power; B ran for 45 minutes at high powe
 ## 长文：先修证据顺序
 给定资料：试点 30 人；使用率从 40% 升到 50%；同期培训方式也改变；尚无随机对照。
 建议结构：先交代试点结果，再交代同期变化与结论边界，最后说明下一步验证。
-示例：30 人试点中，使用率从 40% 升至 50%。同期培训方式也有调整，暂不能将增长归因于产品更新。下一轮可通过对照试验进一步验证。
+示例：30 人试点中，使用率从 40% 升至 50%（提升 10 个百分点）。同期培训方式也有调整，暂不能将增长归因于产品更新。下一轮可通过对照试验进一步验证。
+
+## 消除循环解释与空泛场景套话
+技术说明原文：运行 `npm test`，通过即表示这些测试通过，不保证线上零故障。
+改稿：运行 `npm test`。测试通过只说明当前覆盖的用例未报错，不能保证线上没有其他缺陷。
+产品文案资料：台灯额定功率 5W，三档亮度，无实测续航数据。
+避免：三档亮度随心切换，满足不同场景的用光需求（无依据的泛场景套话）。
+改稿：额定功率 5W，支持三档亮度调节；目前暂无实际续航测试数据。
+
+## 审稿模式：只给问题与可执行建议
+请求：审稿这段产品页文案，指出未经证实的主张；不要整篇改写。
+原文：新固件把蓝牙配对耗时从 4 秒降到 2 秒，带来行业领先的稳定连接，彻底告别断连。
+审稿反馈：
+1. [高]“行业领先”缺少竞品对比数据与测试条件；若无第三方或可复现对比，应删除。
+2. [高]“彻底告别断连”属于绝对化保证，缺少长期稳定性测试依据，建议改为可验证的实测指标或删去。
+3. [中]“从 4 秒降到 2 秒”若已有测试样本与设备型号，建议注明口径；无样本则标 `[待核]`。
+
+## English: cut nominalization and protect baselines
+Source: Our team conducted an evaluation of checkout conversion, which experienced an increase from 2.0% to 3.0% following the Q2 update.
+Revision: After the Q2 update, checkout conversion rose from 2.0% to 3.0% (up 1.0 percentage point).
+Avoid: Checkout conversion increased by 1% (confuses percentage points with a 50% relative increase).
+
+## 中英混合：保持术语、状态与简洁
+原文：Release v1.4 已完成 staging 验证，P95 latency 维持在 120ms 以下，但 production rollout 尚未获得审批。
+改稿：v1.4 已通过 staging 验证，P95 latency 在 120ms 以下；production rollout 仍待审批。
