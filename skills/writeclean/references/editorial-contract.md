@@ -32,3 +32,21 @@ Examples:
 - “不排除电池故障” must not become “电池就是故障原因”.
 - “满压运行时，阀体泄漏率须 ≤ 0.5 mL/min，且不得出现渗油” must not be compressed into “满压运行：阀体泄漏率 ≤ 0.5 mL/min，无渗油”: bare parameters and symbols strip mandatory/prohibitive force into descriptive shorthand; keep unmistakable modality (e.g., “须”“不得” / “must”“must not”).
 - A quotation's awkward wording is still the quotation; edit the surrounding sentence instead.
+
+## Cross-document review
+
+For multi-part work, map each consequential claim to its source location, object and variant, quantity and denominator, time window, evidence type, decision status and intended output. Use only relevant fields. Keep this working record internal. A single entry should account for repeated versions of a claim across headers, tables, artwork, body copy and scripts.
+
+1. Test scope before fixing language. A sampled subset may overlap another set. A total may include separately sold accessories. An amount refunded and a count of returned orders can move differently. Bind each ratio to the actual numerator and denominator. Only show a sampling funnel if each stage is demonstrably a subset of the previous one.
+2. Test counterexamples. If a field from another model, an unsold option, a search hit or a different date would change the decision, locate the original passage. Describe a conflict without selecting the most convenient version. Do not transfer a platform-level test to a particular shipping configuration without evidence.
+3. Read the delivery surface by itself. Does every named comparison have evidence on the actual comparison page? Would someone who only sees the heading infer an unwarranted guarantee? Keep material conditions visible. Preserve mandated source disclosures. Keep private checks, speaker coaching and separate scripts off-screen unless requested.
+4. For a clean copy, inspect both visible editorial residue and non-body content. Comments may contain the only statement of a material limit. Carry that limit into the copy before removing the comment under the user's instructions. Keep tracked review material when requested. A PDF preview alone cannot establish what is in the editable source.
+
+## Local checks
+
+Both scripts require only the Python standard library and work without network access. Run from the skill directory. They never edit the source file. Avoid sharing raw diff results from private texts.
+
+- `python3 scripts/audit.py a.md b.md` compares UTF-8 text. The `editorial_marker` signal includes bracketed work notes and HTML comments outside protected quotes, code and URLs. A draft may intentionally contain these markers. A clean count cannot establish semantic equivalence.
+- `python3 scripts/preflight.py talk.pptx --require-on 3 "Model C" --require-on 3 "Model D"` checks each literal in one paragraph or table cell of the specified slide in presentation order. Case and whitespace differences are ignored. Notes, comments, hidden slides and hidden shapes cannot satisfy the check. A name on the page is still not evidence of a useful comparison. Verify manually.
+- `python3 scripts/preflight.py letter.docx` checks document text, headers, footers, footnotes and endnotes for explicit markers, revision markup and locally hidden text. Word locations use part names and paragraph numbers, not inferred page numbers. Both formats flag comment parts. Slides also flag speaker notes and hidden content.
+- Reports give locations, kinds and counts, not original prose. Exit 0 means the check ran, including when there are advisory findings. Add `--strict` for exit 1 on findings. Invalid input or unsupported packages exit 2. This is a bounded inspection of ordinary OOXML files. It cannot see text in images, charts, embedded files, inherited styles, off-canvas placement, every alternate representation or every editor's extensions. Open the final file to verify rendering and review layers.

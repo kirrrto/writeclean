@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-21
+
+- Separate slide copy, speaker scripts and review findings. Check named comparisons where the decision is made. Keep denominators, variants, test conditions and approval status attached to claims.
+- Add an optional read-only PPTX and DOCX preflight with repeatable slide requirements, location-only findings and strict exit codes. Extend the text audit with explicit editorial markers and Chinese count units.
+- Publish [paired responses and limitations](evals/results/v05/README.md) for 12 synthetic writing tasks, plus a new run of the 14 earlier tasks. Keep earlier results intact.
+- Add 16 tests for a total of 78 and update the Chinese and English guides.
+
 ## 0.4.1 — 2026-12-10
 
 - Renamed Plaincraft to WriteClean (`writeclean`) with English-first and Chinese documentation; reinstall using `skills/writeclean/` and replace old skill identifier.

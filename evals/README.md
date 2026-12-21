@@ -1,5 +1,13 @@
 # Evaluation / 评测
 
+## 0.5.0 targeted regression check
+
+[Method, examples and limitations](results/v05/README.md) · [12 synthetic cases](review-v05-candidates.jsonl) · [24 paired responses](results/v05/outputs.jsonl) · [14 earlier cases rerun](results/v05/previous.jsonl)
+
+The examples were generated with the same model under two versions of the skill. They received no independent blind score. The studies below describe earlier versions and preserve their original project names and settings.
+
+## Early pilot
+
 This is an exploratory pilot, not a leaderboard. The 12 synthetic cases in heldout-candidates.jsonl have informed rule revisions, and are now development feedback, not a held-out test of the released version.
 
 The four arms ran in separate official Gemini CLI 0.73.0 sessions with Gemini 4 Neon High, 16,384 output tokens, one model call each. The competitors received their core skill instructions; linked reference files were not loaded. Plaincraft's core and genre guidance were included (prompt token overhead in `results/neon-r2-public-metadata.json`: `7,492` input tokens for Plaincraft vs `6,260` for the unassisted baseline). The original 48 outputs are in results/neon-r2-20261209.jsonl. See results/neon-r2-review.md for limitations and preliminary observations. The final rule revisions have not been independently re-evaluated.
@@ -12,8 +20,9 @@ All local scripts and tests run with the Python 3 standard library only (no thir
 
 ```sh
 python3 -m unittest discover -s tests -v
-shasum -a 256 -c evals/heldout-candidates.sha256 evals/review-v03-candidates.sha256 evals/review-v04-candidates.sha256
-python3 skills/plaincraft/scripts/audit.py original.md revised.md
+shasum -a 256 -c evals/heldout-candidates.sha256 evals/review-v03-candidates.sha256 evals/review-v04-candidates.sha256 evals/review-v041-candidates.sha256 evals/review-v05-candidates.sha256
+python3 skills/writeclean/scripts/audit.py original.md revised.md
+python3 skills/writeclean/scripts/preflight.py deck.pptx --require-on 4 "Model B" --strict
 ```
 
 - `audit.py` is read-only and advisory only: it flags surface token changes and cliché signals, not semantic factuality, entity–value swaps (`A=10, B=20` → `A=20, B=10`), reversed negation, or AI authorship.

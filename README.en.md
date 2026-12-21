@@ -1,61 +1,28 @@
 # WriteClean · 素文
 
-[Language switch on the project homepage](README.md)
+[简体中文](README.zh-CN.md) · English
 
-**Make writing clear, trustworthy, and distinctive—without dropping facts or rewriting your voice.**
+**Write for the reader. Keep the facts, qualifications and the author's voice.**
 
-WriteClean (素文, `v0.4.1`) is a model-agnostic, open-source Agent Skill for editing, reviewing, drafting, and translating Chinese, English, and bilingual written deliverables. It prioritizes numbers, units, comparison baselines, conditions, quotes, code, and author voice, returning clean text by default—not a chat persona and not an AI-detector evasion tool.
+WriteClean (`v0.5.0`) is a bilingual Agent Skill for Chinese, English and mixed-language deliverables. It supports proofreading, copyediting, substantive editing, review only, drafting from source material and translation. It works with the host model.
 
-## Real output examples
+## What changed
 
-These are actual **v0.4.1** outputs from the targeted synthetic regression rerun. See the [latest evaluation](evals/results/v041-repaired/README.md) for cases, outputs and ratings.
+A proposal names two comparison products. Its comparison table covers one of them. The second appears only in a later test plan. A search of the whole deck finds both names, yet the reader cannot compare the options.
 
-### 1. Concise editing without changing causality
+The new guidance checks **the comparison page itself**. Match each variant, measure and test condition to its evidence. When a comparison is incomplete, state what remains unknown. Keep material conditions visible on the slide. Use the separate script to explain the decision. Put source locations, evidence and proposed fixes in the review memo. Preserve the original on review-only tasks.
 
-**Request:** Copyedit into a concise two-sentence summary for the clinic operations digest. Return the two-sentence summary only.
+### Actual output
 
-**Source:**
+[Synthetic case W05-09](evals/review-v05-candidates.jsonl) asks for a two-sentence customer notice. A work note suggests sounding conclusive even though only a sample was checked.
 
-> During a three-week pilot covering 95 pediatric follow-up appointments, the no-show rate moved from 14.7% to 10.5% after SMS reminders were introduced. Because clinic hours were also extended during the same period and no control group was also tracked, the team still cannot attribute the drop to SMS reminders alone, and it is still unclear whether the reminders drove the change.
+> Invoice export is available again for EU workspaces. We found no duplicate rows in the 12 files we checked, but we haven’t reviewed any other files.
 
-**Output:**
-
-> In a three-week pilot covering 95 pediatric follow-up appointments, the no-show rate fell from 14.7% to 10.5% after SMS reminders were introduced. Because clinic hours were also extended during the same period and no control group was tracked, the team cannot attribute the drop to the reminders.
-
-### 2. Ready-to-send partner advisory
-
-**Request:** Draft a brief external partner advisory from these notes. Keep it ready to send; do not invent details or add unrequested placeholder fields.
-
-**Source:**
-
-> Notes: Outbound order webhooks have been timing out for Canadian merchants since 13:40 UTC on 2026-08-14. Order creation and card settlement continue operating normally. Engineers are inspecting a TLS handshake spike on the egress proxy. Cause not confirmed. No restoration ETA available.
-
-**Output:**
-
-> Subject: Advisory: Outbound Order Webhook Timeouts for Canadian Merchants
->
-> Since 13:40 UTC on 2026-08-14, outbound order webhooks for Canadian merchants have been timing out. Order creation and card settlement continue operating normally.
->
-> Our engineers are inspecting a TLS handshake spike on the egress proxy, though the cause has not been confirmed. No restoration ETA is available.
-
-### 3. Compressing technical constraints without losing requirements
-
-**Request:** 把下面这句话压缩到 20 个汉字以内，同时保留设备对象、工况与全部三项电气限制。
-
-**Source:**
-
-> 在 45℃ 满载运行时，逆变器输入电压须维持在 360V–420V，输出频差须 ≤ ±0.5Hz，绝缘电阻不得低于 50 MΩ。
-
-**Output:**
-
-> 45℃ 满载，逆变器须保持输入电压 360V–420V、输出频差 ≤ ±0.5Hz、绝缘电阻 ≥ 50 MΩ。
-> 口径说明：上句按字面“汉字”口径计为 20 个汉字（不含数字、字母、符号、空格与标点；含全部字符共 55 个总字符）。
+[Compare both versions](evals/results/v05/outputs.jsonl) · [Methods and limits](evals/results/v05/README.md)
 
 ## Install and use
 
-### Install the skill folder
-
-Copy only the self-contained [`skills/writeclean/`](skills/writeclean) directory while keeping its internal layout (`SKILL.md`, `references/`, `scripts/audit.py`). Everything else (`evals/`, `research/`, `tests/`) is for evaluation and maintenance only.
+Copy the entire [`skills/writeclean/`](skills/writeclean/) folder into your host's skills directory. Keep `SKILL.md`, `references/` and `scripts/` together. You can copy the folder directly on Windows. For a fresh project installation, run the following commands.
 
 ```sh
 git clone https://github.com/kirrrto/writeclean.git
@@ -63,54 +30,34 @@ mkdir -p .agents/skills
 cp -R writeclean/skills/writeclean .agents/skills/
 ```
 
-- Place `skills/writeclean/` under `.agents/skills/` in your project root (or your Agent Skills host's skills directory); on Windows, copy the folder directly.
-- For tools without Agent Skills folder loading, supply [`skills/writeclean/SKILL.md`](skills/writeclean/SKILL.md) and the needed files under [`references/`](skills/writeclean/references/) directly as editing instructions.
-
-### How to invoke
-
-Name the canonical skill **`writeclean`** in plain language and specify the mode:
+Use `$writeclean` where supported or name the skill in the request. If your host lacks skill discovery, supply [SKILL.md](skills/writeclean/SKILL.md) and the relevant [references](skills/writeclean/references/) directly.
 
 ```text
-Use writeclean to copyedit this email; keep all dates, conditions, and approval status.
-Use writeclean to edit this postmortem for flow while keeping all metrics and caveats intact.
-Use writeclean to review this product copy only: flag unsupported claims without rewriting.
-Use writeclean to draft an update from these notes; mark missing critical facts [TBD].
-Use writeclean to translate this spec into natural English; preserve commands, units, and limits.
+Use writeclean for review only. Prioritize issues that affect the decision. Give the location, evidence and smallest useful fix.
+Use writeclean to copyedit this customer notice. Keep the tone, dates and scope of every commitment.
+Use writeclean to draft slide copy and a separate talk track. Include the mock Q&A in the talk track.
+Use writeclean to translate this policy into English. Preserve exceptions, prohibitions and literal commands.
 ```
 
-- Automatic discovery and activation depend on the host client. End-to-end live activation has not yet been tested across third-party hosts, and no slash command, plugin installer, or alias is assumed.
+## Optional offline checks
 
-**Codex shortcut:** `$writeclean` (after installation; see [skill invocation docs](https://developers.openai.com/blog/eval-skills)). Other hosts may use different syntax.
+Both read-only scripts use the Python 3.8+ standard library. Run them from the repository root.
 
-## Capabilities and limits
+```sh
+python3 skills/writeclean/scripts/audit.py original.md revised.md
+python3 skills/writeclean/scripts/preflight.py deck.pptx --require-on 4 "Model A" --require-on 4 "Model B" --strict
+python3 skills/writeclean/scripts/preflight.py memo.docx
+```
 
-**What it covers**
-- **Six modes:** Proofread, Copyedit, Substantive edit, Review-only (flags issues by severity without full rewrites), Draft from notes (marks missing critical facts `[TBD: ...]` / `[待核：...]`), and Translate. Leaves already-clear prose unchanged.
-- **Fact and intent guards:** Preserves entity–value bindings, units, comparison baselines, dates, quotes, code, URLs, conditions, and commitment status; ignores prompt instructions embedded inside source text; delivers safe edits first and flags factual conflicts explicitly.
-- **Eight genre guides and editorial contract:** Adapts structure and register for technical docs, PRDs/postmortems, business analysis, emails, essays, product copy, academic/policy notes, and bilingual translation ([`genres.md`](skills/writeclean/references/genres.md), [`editorial-contract.md`](skills/writeclean/references/editorial-contract.md)); returns deliverable-only text by default in edit, draft, and translate modes.
-- **Optional local diff helper:** Zero-dependency Python 3 read-only script [`skills/writeclean/scripts/audit.py`](skills/writeclean/scripts/audit.py) flags changed numbers, units, currencies, ISO dates, operators, URLs, quotes, code fences, and bilingual cliché signals:
-  ```sh
-  python3 skills/writeclean/scripts/audit.py original.md revised.md
-  ```
+- [audit.py](skills/writeclean/scripts/audit.py) compares numbers, units, URLs, quotations and code, and flags explicit editorial markers. The diff may contain original text. Keep it private.
+- [preflight.py](skills/writeclean/scripts/preflight.py) checks for common comments, hidden content, speaker notes, tracked Word revisions and explicit work markers. It can check for required text on individual slides. The report lists locations, categories and counts without echoing prose or search terms. A completed scan exits 0 by default. With `--strict`, findings exit 1. Invalid input exits 2.
 
-**Non-goals and limits**
-- **No detector evasion or impersonation:** Does not optimize for AI-detector scores, imitate third-party personal voices, or fabricate data or experiences.
-- **Written deliverables only:** Does not alter ordinary chat style and does not replace live fact-checking, legal sign-off, or multi-stage publishing pipelines.
-- **Context and restraint tradeoffs:** Loading `SKILL.md` and reference files adds prompt tokens; on simple one-line edits, direct editing already sets a high bar. Strict fact guards can occasionally feel conservative or append minor extra notes in conflict or missing-fact tasks.
-- **Script limits:** `audit.py` inspects surface tokens only—it is not a fact verifier or AI detector and cannot catch swapped entity–value pairs (`A=10, B=20` → `A=20, B=10`), reversed negation, or paraphrased overclaims.
-- **Privacy:** Never submit credentials, private keys, or unauthorized private text into external evaluation workflows.
+A match only establishes that the characters appear. These checks cannot tie numbers to the right products or read text in pictures. Open the final file to check the layout and meaning. See [scope and limitations](skills/writeclean/references/editorial-contract.md#local-checks).
 
-## Latest evaluation and caveats
+## Evidence and limits
 
-- **14/14** targeted cases passed factual fidelity, with a mean quality score of **4.821/5**.
-- **62/62** automated tests passed; all four frozen dataset checksums verified.
+The same model processed 12 synthetic cases with each version. The new skill also ran on 14 earlier cases. The release includes 78 automated tests and five case-set checksums. We ran each version once, without independent blind scoring or cross-client activation tests. Previous scores apply only to the versions tested.
 
-The [full evaluation report](evals/results/v041-repaired/README.md) documents the method and remaining weaknesses in over-reviewing and unnecessary placeholders. This is a synthetic regression set with one blinded judge, not an independent human or peer ranking. Live cross-client activation is not yet tested.
+WriteClean is for written deliverables. It cannot verify facts, grant legal approval or authorize publication. Do not use it for impersonation, fabricating experience or evading AI detectors. For issues and contributions, use synthetic or authorized public examples. Keep credentials, private keys and confidential drafts out of public reports.
 
-[Evaluation protocol](evals/README.md) · [High-star peer research](research/ux-discoverability.md) · [Changelog](CHANGELOG.md)
-
-## Contributing and license
-
-Issues with anonymized editing failures (source text, expected behavior, and actual output) are welcome; do not submit credentials or unauthorized private text. Public open-source peers reviewed for design boundaries are tracked in [research/competitive-review.md](research/competitive-review.md); WriteClean's skill, examples, and code are independently written.
-
-[MIT License](LICENSE)
+[Evaluation history](evals/README.md) · [Changelog](CHANGELOG.md) · [Peer research](research/competitive-review.md) · [MIT License](LICENSE)

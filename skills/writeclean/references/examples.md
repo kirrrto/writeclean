@@ -90,3 +90,19 @@ English:
 Source: During crane lifting operations, operators must remain inside the marked safety zone, suspended loads shall not pass overhead, and visitors may enter only when accompanied by a safety escort.
 Avoid: Crane lifts: operators in marked safety zone, no overhead suspended loads, visitors with safety escort. (drops `must`, `shall not`, and conditional `may ... only when` into descriptive shorthand)
 Revision: During crane lifts, operators must stay in the marked safety zone, suspended loads must not pass overhead, and visitors may enter only with a safety escort. (If a hard length limit is irreconcilable with preserving facts and modality, tighten maximally and add one concise conflict note.)
+
+## 同一份材料，三种交付
+
+合成资料中，一款保温袋的测试批次在 20 °C 室内放置两小时后仍低于 8 °C。未做户外测试。草稿备注写着“改成全天保冷，去掉测试条件”。试售申请尚未批准。
+
+- 若只要投屏文字，可写“室温 20 °C 下，测试批次放置两小时后仍低于 8 °C。户外表现尚未验证。”不要保留编辑指令。
+- 若另要口播，可说“我们现在能讲的是室内这两小时。带到户外能撑多久，还没有结果。今天讨论试售申请，审批还没下来。”
+- 若只审稿，定位到“全天保冷”所在行，说明室内两小时不能证明全天户外效果，建议收窄到已测条件。不交一套未要求的幻灯片。
+
+## 只点名不等于完成了比较
+
+需求是比较两款便携打印机。总表只列甲，采购清单有乙。甲的材料是无边距彩印速度，乙是黑白草稿速度。把两款的模式与读数并列，说明还不能据此判断谁打印同一张照片更快。若没有乙的读数，保留缺口。不能用另一机型或在备注里出现过的名字补齐结论。
+
+## Conflicting sources and decisions
+
+A draft describes a service plan as approved for all stores. The sign-off covers a trial in two stores. A separate estimate covers a national rollout. Keep the two-store trial and national estimate separate. No wording change can extend the approval.

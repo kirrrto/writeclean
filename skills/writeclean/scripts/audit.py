@@ -15,7 +15,7 @@ UNITS = sorted(
         "Gbps Mbps kbps bps ms μs µs us ns sec seconds second min minutes minute "
         "hrs hr hours hour days day weeks week months month years year times "
         "thousand million billion trillion percent ppm ppb "
-        "个百分点 百分点 pp "
+        "个百分点 百分点 pp 台 件 套 块 盏 份 封 单 "
         "USD CNY RMB EUR GBP JPY h s m K M B k".split()
     )
     | {"percentage points", "percentage point"},
@@ -39,6 +39,13 @@ PATTERNS = {
     "inline_code": r"(?<!`)(`+)(?!`)([^\n]+?)(?<!`)\1(?!`)",
 }
 SIGNALS = {
+    "editorial_marker": (
+        r"\[[ \t]*(?:待核|待填|编注|编辑注|编辑备注|TBD|TODO|editor(?:['’]s)?(?: note)?)"
+        r"[ \t]*(?:[:：][^\]\r\n]*)?\]"
+        r"|【[ \t]*(?:待核|待填|编注|编辑注|编辑备注|TBD|TODO)[ \t]*(?:[:：][^】\r\n]*)?】"
+        r"|(?m:^[ \t]*(?:编辑备注|编辑提示|编制提示|讲稿提示|口播提示|speaker notes?|editor['’]s note)[ \t]*[:：])"
+        r"|<!--"
+    ),
     "formulaic_contrast": (
         r"不是.{1,50}[，,]而是"
         r"|\b(?:it(?:'s|’s| is)|this is|that(?:'s|’s| is))\s+not\s+(?:just\s+|merely\s+)?[^.!?\n]{1,50}[,;—–-]\s*(?:it(?:'s|’s| is)|this is|that(?:'s|’s| is))\b"
